@@ -70,6 +70,15 @@ export function fahrenheitToCelsius(f: number): number {
   return ((f - 32) * 5) / 9;
 }
 
+export function convertTemperatureValue(
+  value: number,
+  from: TemperatureUnit,
+  to: TemperatureUnit,
+): number {
+  if (from === to) return value;
+  return to === 'C' ? fahrenheitToCelsius(value) : celsiusToFahrenheit(value);
+}
+
 export function heatIndexSimple(tempF: number, rh: number): number {
   validateNumericInputs(tempF, rh);
   return 0.5 * (tempF + 61.0 + (tempF - 68.0) * 1.2 + rh * 0.094);

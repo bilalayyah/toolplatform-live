@@ -16,7 +16,7 @@ import {
 import {
   calculateHeatIndex,
   calculateHeatIndexFromCelsius,
-  celsiusToFahrenheit,
+  convertTemperatureValue,
   fahrenheitToCelsius,
   getRiskBand,
   getRiskThresholdRows,
@@ -103,6 +103,24 @@ function formatSigned(value: number, unit: TemperatureUnit): string {
   const rounded = roundToOneDecimal(value);
   const sign = rounded > 0 ? '+' : '';
   return `${sign}${rounded.toFixed(1)}°${unit}`;
+}
+
+function convertTempInputString(
+  raw: string,
+  from: TemperatureUnit,
+  to: TemperatureUnit,
+): string {
+  if (from === to) return raw;
+  const trimmed = raw.trim();
+  if (!trimmed || !/^[+-]?(\d+(\.\d+)?|\.\d+)$/.test(trimmed)) {
+    return raw;
+  }
+  const parsed = Number(trimmed);
+  if (!Number.isFinite(parsed)) {
+    return raw;
+  }
+  const converted = convertTemperatureValue(parsed, from, to);
+  return String(Number(converted.toFixed(1)));
 }
 
 function computeFromStrings(
@@ -263,6 +281,24 @@ export function HeatIndexWorkspace({ onCopy, copiedKey }: Props) {
     setRhInput(item.rhInput);
   };
 
+  const handleMainUnitToggle = (nextUnit: TemperatureUnit) => {
+    if (unit === nextUnit) return;
+    setTempInput((prev) => convertTempInputString(prev, unit, nextUnit));
+    setUnit(nextUnit);
+  };
+
+  const handleCompAUnitToggle = (nextUnit: TemperatureUnit) => {
+    if (compAUnit === nextUnit) return;
+    setCompATemp((prev) => convertTempInputString(prev, compAUnit, nextUnit));
+    setCompAUnit(nextUnit);
+  };
+
+  const handleCompBUnitToggle = (nextUnit: TemperatureUnit) => {
+    if (compBUnit === nextUnit) return;
+    setCompBTemp((prev) => convertTempInputString(prev, compBUnit, nextUnit));
+    setCompBUnit(nextUnit);
+  };
+
   const handleCopyResult = () => {
     if (!primaryEval.result || !activeBand) return;
     const r = primaryEval.result;
@@ -316,7 +352,7 @@ export function HeatIndexWorkspace({ onCopy, copiedKey }: Props) {
               <button
                 type="button"
                 aria-pressed={unit === 'F'}
-                onClick={() => setUnit('F')}
+                onClick={() => handleMainUnitToggle('F')}
                 className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   unit === 'F'
                     ? 'bg-white dark:bg-slate-950 text-slate-950 dark:text-white shadow-xs'
@@ -328,7 +364,7 @@ export function HeatIndexWorkspace({ onCopy, copiedKey }: Props) {
               <button
                 type="button"
                 aria-pressed={unit === 'C'}
-                onClick={() => setUnit('C')}
+                onClick={() => handleMainUnitToggle('C')}
                 className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   unit === 'C'
                     ? 'bg-white dark:bg-slate-950 text-slate-950 dark:text-white shadow-xs'
@@ -689,7 +725,8 @@ export function HeatIndexWorkspace({ onCopy, copiedKey }: Props) {
                   <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 text-[11px]">
                     <button
                       type="button"
-                      onClick={() => setCompAUnit('F')}
+                      aria-pressed={compAUnit === 'F'}
+                      onClick={() => handleCompAUnitToggle('F')}
                       className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
                         compAUnit === 'F'
                           ? 'bg-[#0A8CFF] text-white'
@@ -700,7 +737,8 @@ export function HeatIndexWorkspace({ onCopy, copiedKey }: Props) {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setCompAUnit('C')}
+                      aria-pressed={compAUnit === 'C'}
+                      onClick={() => handleCompAUnitToggle('C')}
                       className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
                         compAUnit === 'C'
                           ? 'bg-[#0A8CFF] text-white'
@@ -781,7 +819,8 @@ export function HeatIndexWorkspace({ onCopy, copiedKey }: Props) {
                   <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 text-[11px]">
                     <button
                       type="button"
-                      onClick={() => setCompBUnit('F')}
+                      aria-pressed={compBUnit === 'F'}
+                      onClick={() => handleCompBUnitToggle('F')}
                       className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
                         compBUnit === 'F'
                           ? 'bg-[#0A8CFF] text-white'
@@ -792,7 +831,8 @@ export function HeatIndexWorkspace({ onCopy, copiedKey }: Props) {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setCompBUnit('C')}
+                      aria-pressed={compBUnit === 'C'}
+                      onClick={() => handleCompBUnitToggle('C')}
                       className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer ${
                         compBUnit === 'C'
                           ? 'bg-[#0A8CFF] text-white'

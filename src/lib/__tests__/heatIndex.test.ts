@@ -3,6 +3,7 @@ import {
   calculateHeatIndex,
   calculateHeatIndexFromCelsius,
   celsiusToFahrenheit,
+  convertTemperatureValue,
   fahrenheitToCelsius,
   getRiskBand,
   getRiskThresholdRows,
@@ -140,5 +141,19 @@ describe('Heat Index Calculator Engine (NWS Rothfusz)', () => {
     expect(parseHeatIndexInputs('90', 'xyz').valid).toBe(false);
     expect(parseHeatIndexInputs('90', '-5').valid).toBe(false);
     expect(parseHeatIndexInputs('90', '105').valid).toBe(false);
+  });
+
+  it('converts temperature values cleanly across units with 1-decimal toggle rounding', () => {
+    expect(convertTemperatureValue(100, 'F', 'C')).toBeCloseTo(37.78, 2);
+    expect(convertTemperatureValue(37.8, 'C', 'F')).toBeCloseTo(100.04, 2);
+    expect(convertTemperatureValue(100, 'F', 'F')).toBe(100);
+    expect(convertTemperatureValue(37.8, 'C', 'C')).toBe(37.8);
+    expect(convertTemperatureValue(32.2, 'C', 'F')).toBeCloseTo(89.96, 2);
+
+    // Toggle string conversion mirrors 1-decimal rounding
+    expect(String(Number(convertTemperatureValue(100, 'F', 'C').toFixed(1)))).toBe('37.8');
+    expect(String(Number(convertTemperatureValue(90, 'F', 'C').toFixed(1)))).toBe('32.2');
+    expect(String(Number(convertTemperatureValue(37.8, 'C', 'F').toFixed(1)))).toBe('100');
+    expect(String(Number(convertTemperatureValue(32.2, 'C', 'F').toFixed(1)))).toBe('90');
   });
 });
