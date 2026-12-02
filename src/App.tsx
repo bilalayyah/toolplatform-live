@@ -4,7 +4,6 @@ import {CATEGORIES, TOOLS} from './data/tools';
 import {ThemeProvider} from './lib/theme';
 import {AboutPage} from './pages/AboutPage';
 import {AllToolsPage} from './pages/AllToolsPage';
-import {BlogPage} from './pages/BlogPage';
 import {CategoryPage} from './pages/CategoryPage';
 import {ContactPage} from './pages/ContactPage';
 import {FaqPage} from './pages/FaqPage';
@@ -47,7 +46,6 @@ export default function App() {
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/cookie-policy" element={<CookiePolicyPage />} />
             <Route path="/faq" element={<FaqPage />} />
-            <Route path="/blog" element={<BlogPage />} />
 
             {/* Custom 404 */}
             <Route path="*" element={<NotFoundPage />} />

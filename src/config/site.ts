@@ -67,7 +67,6 @@ export const STATIC_ROUTES = [
   '/terms',
   '/cookie-policy',
   '/faq',
-  '/blog',
 ] as const;
 
 export function buildCanonicalUrl(pathname: string): string {

@@ -1,5 +1,4 @@
 import {SITE_CONFIG} from '../config/site';
-import {COMPRESS_PDF_GUIDE} from './compressPdfGuide';
 import {DEVELOPER_TOOLS} from './developerTools';
 import {DOCUMENT_TOOLS} from './documentTools';
 import {FINANCE_TOOLS} from './financeTools';
@@ -39,90 +38,6 @@ export interface ToolHowToStep {
 export interface ToolFaq {
   question: string;
   answer: string;
-}
-
-export interface ToolGuideStep {
-  number: string;
-  title: string;
-  description: string;
-}
-
-export interface ToolGuideTableRow {
-  col1: string;
-  col2: string;
-  col3?: string;
-}
-
-export interface ToolGuideTable {
-  title: string;
-  headers: string[];
-  rows: ToolGuideTableRow[];
-}
-
-export interface ToolGuideInlineLink {
-  slug: string;
-  label: string;
-}
-
-export interface ToolGuideExample {
-  title: string;
-  scenario: string;
-  note: string;
-}
-
-export interface ToolGuideTroubleshooting {
-  problem: string;
-  solution: string;
-}
-
-export interface ToolGuideRecommendedTool {
-  slug: string;
-  name: string;
-  reason: string;
-}
-
-export interface ToolGuide {
-  howItWorks: {
-    heading: string;
-    paragraphs: string[];
-    steps: ToolGuideStep[];
-    referenceLine: string;
-  };
-  choiceSection: {
-    heading: string;
-    paragraphs: string[];
-    table: ToolGuideTable;
-    inlineLinksNote: string;
-    inlineLinks: ToolGuideInlineLink[];
-  };
-  examples: {
-    heading: string;
-    intro: string;
-    items: ToolGuideExample[];
-  };
-  limitsSection: {
-    heading: string;
-    paragraphs: string[];
-    table: ToolGuideTable;
-  };
-  useCases: {
-    heading: string;
-    intro: string;
-    items: string[];
-  };
-  tips: {
-    heading: string;
-    items: Array<{ lead: string; text: string }>;
-  };
-  troubleshooting: {
-    heading: string;
-    items: ToolGuideTroubleshooting[];
-  };
-  moreTools: {
-    heading: string;
-    intro: string;
-    tools: ToolGuideRecommendedTool[];
-  };
 }
 
 export interface ToolCategory {
@@ -166,7 +81,6 @@ export interface Tool {
   featured: boolean;
   rating: null;
   status: 'active' | 'coming-soon';
-  guide?: ToolGuide;
 }
 
 export const CATEGORIES: readonly ToolCategory[] = [
@@ -971,7 +885,6 @@ export const TOOLS: readonly Tool[] = [
     featured: true,
     rating: null,
     status: 'active',
-    guide: COMPRESS_PDF_GUIDE,
   },
   {
     id: 'pdf-to-jpg',
